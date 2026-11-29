@@ -1,0 +1,60 @@
+/* ---------- Notice Board page ---------- */
+.portal-section {
+  min-height: calc(100vh - var(--header-h) - 150px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 40px 20px;
+}
+.portal-section .container { width: 100%; max-width: 440px; margin: 0 auto; }
+
+.portal-banner {
+  background: var(--blue-900);
+  color: var(--white);
+  padding: 40px 0;
+  margin-bottom: 32px;
+}
+.banner-inner { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+.portal-banner h1 { font-size: clamp(1.5rem, 3vw, 2.2rem); margin: 0; color: var(--white); }
+
+.notices-list { display: flex; flex-direction: column; gap: 20px; margin-top: 20px; }
+
+.notice-card {
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 28px;
+  box-shadow: var(--shadow-sm);
+  transition: transform 0.3s var(--ease-bounce), box-shadow 0.3s;
+}
+.notice-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-md);
+}.notice-meta { display: flex; flex-direction: column; gap: 2px; margin-bottom: 12px; }
+.notice-title { font-weight: 700; font-size: 1.15rem; color: var(--blue-900); }
+.notice-date { font-size: .85rem; color: var(--muted); }
+.notice-text { font-size: .95rem; line-height: 1.6; margin-bottom: 16px; white-space: pre-line; }
+
+.audio-box-group { display: flex; flex-direction: column; gap: 10px; background: var(--blue-50); padding: 14px; border-radius: 12px; border: 1px solid var(--line); }
+.audio-box-group:empty { display: none; }
+.audio-player-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  background: var(--white);
+  padding: 8px 12px;
+  border-radius: 10px;
+  border: 1px solid var(--line);
+}
+.audio-lang { font-weight: 700; font-size: .85rem; color: var(--blue-700); min-width: 70px; }
+.custom-audio { height: 32px; max-width: 240px; width: 100%; }
+
+.calendar-frame { background: var(--white); padding: 10px; border-radius: 14px; box-shadow: var(--shadow); overflow: hidden; }
+.calendar-frame iframe { border: 0; width: 100%; height: 500px; display: block; }
+
+@media (max-width: 600px) {
+  .banner-inner { flex-direction: column; align-items: flex-start; }
+  .audio-player-item { flex-direction: column; align-items: stretch; }
+  .custom-audio { max-width: 100%; }
+}
